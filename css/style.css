@@ -1,0 +1,55 @@
+:root{
+    --bg:#FAF7F2;
+    --surface: #FFFFFF;
+    --text: #2b2622;
+    --muted: #7A7068;
+    --accent: #B84A30;
+    --accent-soft: #F2D7CE;
+    --line: #E8E1D7;
+    --error: #C0392B;
+}
+
+a{
+    text-decoration: none;
+    color:inherit;
+}
+/*header*/
+.menu-bar{
+    padding: 0px;
+    margin: 0px;
+    display: flex;
+    background-color: var(--bg);    
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hamburger{
+    display: none;
+}
+
+.menu{
+    display: flex;
+    list-style: none;
+}
+.menu > li{
+    margin-left: 20px;
+}
+
+.main-page-link{
+    color: var(--accent);
+}
+
+/*기본값은 데스크탑.*/
+@media(max-width: 1024px){
+    .hamburger{
+        display: block;
+    }
+}
+
+@media(max-width: 768px){
+    .hamburger{
+        display: block;
+    }
+
+}
+
