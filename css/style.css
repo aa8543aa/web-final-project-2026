@@ -9,11 +9,26 @@
     --error: #C0392B;
 }
 
+:root.dark{ 
+    --bg: #1C1917;
+    --surface: #26221F;
+    --text: #F3EEE8;
+    --muted: #A89F96;
+    --accent: #E07A5F;
+    --on-accent: #1C1917;
+    --accent-soft: #3A2A25;
+    --line: #3A3430;
+    --error: #F08A7E;
+}
+
 a{
     text-decoration: none;
     color:inherit;
 }
 
+.text{ 
+    color: var(--text);
+}
 .accent-soft-text{
     color: var(--accent-soft);
 }
@@ -21,6 +36,7 @@ a{
 .accent-text {
     color: var(--accent);
 }
+
 
 
 /*header*/

@@ -14,3 +14,15 @@ const navigation = new Swiper('.product-swiper', {
     },
 
 });
+
+
+function main(){
+    const themeBtn = document.querySelector('.theme-btn');
+    themeBtn.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');   
+        themeBtn.innerText = isDark ? '☀' : '☾';
+    });
+}
+
+
+main();
