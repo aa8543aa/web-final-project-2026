@@ -225,5 +225,13 @@ a{
     gap: 30px;     
 }
 
-
+/*하단 바 footer*/
+.bottom-bar{
+    border-top: 1px solid var(--line);
+    height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20%;
+}
 
