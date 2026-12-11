@@ -1,94 +1,77 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <meta name="description" content="HARU PAPER - 하루를 기록하는 손으로 만든 문구">
+    <title>HARU PAPER</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
     <link rel="stylesheet" href="css/style.css">
-    
-
 </head>
 <body>
-    <!-- 상단 메뉴 --> 
-    <header class="menu-bar"> 
-        <a href="index.html">
-            <span class="main-page-link">HARU PAPER</span>
-        </a>   
-
-        <ul class="menu">
-            <li class="text">홈</li>
-            <li class="text">문의하기</li>
-        </ul>
-        <div class="hamburger">☰</div>
-
-        <button class="theme-btn">☾</button>
-        
+    <!-- 상단 메뉴 -->
+    <header>
+        <a href="index.html" class="logo">HARU PAPER</a>
+        <nav>
+            <ul class="menu">
+                <li><a href="index.html">홈</a></li>
+                <li><a href="contact.html">문의하기</a></li>
+            </ul>
+        </nav>
+        <button type="button" class="hamburger" aria-label="메뉴 열기">☰</button>
+        <button type="button" class="theme-btn" aria-label="다크모드 전환">☾</button>
     </header>
-    
-    <!--section1 hero with background image-->
-    <section class="hero">
-        <div class="hero-text-container">
-            <p class="accent-soft-text">HANDMADE STATIONERY</p>
-            <h1 class="white-text">오늘을 적는 <br>한 장의 종이</h1>
-            <p class="white-text">손으로 자르고 엮은 노트와 편지지.</p>
-        </div>
-    </section>
 
+    <main>
+        <!-- section1 히어로 -->
+        <section class="hero">
+            <p class="eyebrow">HANDMADE STATIONERY</p>
+            <h1>오늘을 적는<br>한 장의 종이</h1>
+            <p>손으로 자르고 엮은 노트와 편지지.</p>
+        </section>
 
-    <!--section2 products introduction-->
-    <section class="section2">
-        <div class="section2-container">
-            <div>
-                <p class="eyebrow text">NEW ARRIVALS</p>
-                <h2 class="section-title text">이번 주 새로 나온 문구</h2>    
-            </div>
-
+        <!-- section2 신상품 슬라이더 -->
+        <section class="new-arrivals">
+            <p class="eyebrow">NEW ARRIVALS</p>
+            <h2>이번 주 새로 나온 문구</h2>
             <div class="slider-wrap">
-                <div class="swiper product-swiper">    
+                <div class="swiper product-swiper">
                     <ul class="swiper-wrapper">
-                        <li class="swiper-slide product-card">
+                        <li class="swiper-slide">
                             <img src="images/p1.jpg" alt="실 제본 무지 노트">
-                            <div class="product-info">
-                                <p class="product-tag text">NOTE</p>
-                                <p class="product-name text">실 제본 무지 노트</p>
-                                <p class="product-price text">12,000원</p>
-                            </div>
+                            <p class="product-tag">NOTE</p>
+                            <p class="product-name">실 제본 무지 노트</p>
+                            <p class="product-price">12,000원</p>
                         </li>
-
-                        <li class="swiper-slide product-card">
+                        <li class="swiper-slide">
                             <img src="images/p2.jpg" alt="사계절 마스킹테이프 세트">
-                            <p class="product-tag text">TAPE</p>
-                            <p class="product-name text">사계절 마스킹테이프 세트</p>
-                            <p class="product-price text">9,500원</p>
+                            <p class="product-tag">TAPE</p>
+                            <p class="product-name">사계절 마스킹테이프 세트</p>
+                            <p class="product-price">9,500원</p>
                         </li>
-
-                        <li class="swiper-slide product-card">
+                        <li class="swiper-slide">
                             <img src="images/p3.jpg" alt="하루 편지지 세트">
-                            <p class="product-tag text">LETTER</p>
-                            <p class="product-name text">하루 편지지 세트</p>
-                            <p class="product-price text">8,000원</p>
+                            <p class="product-tag">LETTER</p>
+                            <p class="product-name">하루 편지지 세트</p>
+                            <p class="product-price">8,000원</p>
                         </li>
-
-                        <li class="swiper-slide product-card">
+                        <li class="swiper-slide">
                             <img src="images/p4.jpg" alt="작은 정원 스티커 팩">
-                            <p class="product-tag text">STICKER</p>
-                            <p class="product-name text">작은 정원 스티커 팩</p>
-                            <p class="product-price text">6,000원</p>
+                            <p class="product-tag">STICKER</p>
+                            <p class="product-name">작은 정원 스티커 팩</p>
+                            <p class="product-price">6,000원</p>
                         </li>
-
-                        <li class="swiper-slide product-card">
+                        <li class="swiper-slide">
                             <img src="images/p5.jpg" alt="노트 작성 필기구 세트">
-                            <p class="product-tag text">STATIONERY</p>
-                            <p class="product-name text">노트 작성 필기구 세트</p>
-                            <p class="product-price text">10,000원</p>
+                            <p class="product-tag">STATIONERY</p>
+                            <p class="product-name">노트 작성 필기구 세트</p>
+                            <p class="product-price">10,000원</p>
                         </li>
-
-                        <li class="swiper-slide product-card">
+                        <li class="swiper-slide">
                             <img src="images/p6.jpg" alt="편지지">
-                            <p class="product-tag text">LETTER</p>
-                            <p class="product-name text">편지지</p>
-                            <p class="product-price text">5,000원</p>
+                            <p class="product-tag">LETTER</p>
+                            <p class="product-name">편지지</p>
+                            <p class="product-price">5,000원</p>
                         </li>
                     </ul>
                 </div>
@@ -96,82 +79,59 @@
                 <div class="swiper-button-next"></div>
             </div>
             <div class="swiper-pagination"></div>
-        </div>
-    </section>
+        </section>
 
-    <!--section3-->
-    <section class="service-introduction">
-        <div class="service-introduction-container">
-            <img src="images/story.jpg" alt="story">
-                <div class=service-info>
-
-                <p class="accent-text">OUR STORY</p>
-                <h1 class="text">빠르게 만들지 않고, 오래 쓰이도록 </h1>
-                <p class="text">HARU PAPER는 작은 작업실에서 시작했어요. 종이를 고르고, 자르고, 실로 엮는 모든 과정을 손으로 합니다. 
-                    하루에 만들 수 있는 양은 적지만, 그만큼 오래 곁에 두고 싶은 문구를 만듭니다.
-                </p>
+        <!-- section3 브랜드 이야기 -->
+        <section class="story">
+            <img src="images/story.jpg" alt="작업실에서 종이를 다루는 모습">
+            <div class="story-text">
+                <p class="eyebrow">OUR STORY</p>
+                <h2>빠르게 만들지 않고, 오래 쓰이도록</h2>
+                <p>HARU PAPER는 작은 작업실에서 시작했어요. 종이를 고르고, 자르고, 실로 엮는 모든 과정을 손으로 합니다.
+                    하루에 만들 수 있는 양은 적지만, 그만큼 오래 곁에 두고 싶은 문구를 만듭니다.</p>
                 <hr>
-                <ul>
-                    <li>
-                        <h2 class="accent-text">7년</h2>
-                        <p class="text">작업실 운영</p>
-                    </li>
-                    <li>
-                        <h2 class="accent-text">120+</h2>
-                        <p class="text">손으로 만든 상품</p>
-                    </li>
-                    <li>
-                        <h2 class="accent-text">4.9</h2>
-                        <p class="text">평균 후기 평점</p>
-                    </li>
+                <ul class="stats">
+                    <li><strong>7년</strong>작업실 운영</li>
+                    <li><strong>120+</strong>손으로 만든 상품</li>
+                    <li><strong>4.9</strong>평균 후기 평점</li>
                 </ul>
             </div>
-        </div>
-    </section>
+        </section>
 
-    
-    <!--section4-->
-    <section class="all-products">
-        <strong><p class="accent-text">CATEGORY</p></strong>
-        <h1 class="text">무엇을 찾고 있나요?</h1>
-        <div class="all-products-container">
-            <div class="grid1">
-                <img src="images/cat-1.jpg" alt="노트, 다이어리">
-                <p class="product-title text">노트, 다이어리</p>
-            </div>
-
-            <div class="grid2">
-                <div class="grid3">
-                    <div class="all-products-grid">
-                        <img src="images/cat-2.jpg" alt="테이프, 스티커">
-                        <p class="product-title text">테이프, 스티커</p>
-                        <p class="product-counts text">27 items</p>
-                    </div>
-                    
-                    <div class="all-products-grid">
-                        <img src="images/cat-3.jpg" alt="편지지, 카드">
-                        <p class="product-title text">편지지, 카드</p>
-                        <p class="product-counts text">41 items</p>
-                    </div>
-                </div>
-                <div class="all-products-grid">
+        <!-- section4 카테고리 -->
+        <section class="category">
+            <p class="eyebrow">CATEGORY</p>
+            <h2>무엇을 찾고 있나요?</h2>
+            <ul class="category-grid">
+                <li class="big">
+                    <img src="images/cat-1.jpg" alt="노트, 다이어리">
+                    <p>노트, 다이어리</p>
+                </li>
+                <li>
+                    <img src="images/cat-2.jpg" alt="테이프, 스티커">
+                    <p>테이프, 스티커<span>27 items</span></p>
+                </li>
+                <li>
+                    <img src="images/cat-3.jpg" alt="편지지, 카드">
+                    <p>편지지, 카드<span>41 items</span></p>
+                </li>
+                <li class="wide">
                     <img src="images/cat-4.jpg" alt="소품, 굿즈">
-                    <p class="product-title text">소품, 굿즈</p>
-                    <p class="product-counts text">20 items</p>
-                </div>
-            </div>
-        </div>
-    </section>
+                    <p>소품, 굿즈<span>20 items</span></p>
+                </li>
+            </ul>
+        </section>
+    </main>
 
-    <!--하단 바-->
-    <footer class="bottom-bar">
-        <span class="main-page-link">HARU PAPER</span>
-        <span>제주시 가상로 123 hello@harupaper.kr</span>
-        <span>2026 HARU PAPER</span>
+    <!-- 하단 바 -->
+    <footer>
+        <span class="logo">HARU PAPER</span>
+        <span>제주시 가상로 123 · hello@harupaper.kr</span>
+        <span>© 2026 HARU PAPER</span>
     </footer>
 
-  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-  <script src="js/common.js"></script>
-  <script src="js/main.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="js/common.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
