@@ -26,9 +26,21 @@
 /* reset */
 * { margin: 0; padding: 0; box-sizing: border-box; }
 ul { list-style: none; }
-img { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+
+img { display: block;
+    max-width: 100%; 
+}
+
+a { color: var(--text); 
+    text-decoration: none; 
+}
+
+button { font-family: sans-serif; 
+    font-size: 16px; 
+    color: var(--text); 
+    background: none; 
+    border: 0; 
+}
 
 /* 공통 */
 body {
@@ -58,9 +70,13 @@ header {
     padding: 16px 5%;
 }
 
-.menu { display: flex; gap: 20px; }
+.menu { display: flex; 
+    gap: 20px; 
+}
 
-.hamburger { display: none; font-size: 24px; }
+.hamburger { display: none; 
+    font-size: 24px; 
+}
 
 .theme-btn {
     width: 44px;
@@ -78,12 +94,21 @@ header {
     color: #FFFFFF;
 }
 
-.hero .eyebrow { color: #F2D7CE; }
+.hero .eyebrow {
+    color: #F2D7CE; 
+}
 
+.hero a { 
+    color: #FFFFFF; 
+}
 /* section2 신상품 */
-.new-arrivals { --swiper-theme-color: var(--accent); }
+.new-arrivals { 
+    --swiper-theme-color: var(--accent); 
+}
 
-.slider-wrap { position: relative; }
+.slider-wrap { 
+    position: relative; 
+}
 
 .swiper-slide img {
     width: 100%;
@@ -122,7 +147,10 @@ header {
     border-top: 1px solid var(--line);
 }
 
-.stats { display: flex; gap: 40px; }
+.stats { 
+    display: flex; 
+    gap: 40px; 
+}
 
 .stats strong {
     display: block;
@@ -155,7 +183,9 @@ header {
     bottom: 20px;
 }
 
-.category-grid span { display: block; }
+.category-grid span { 
+    display: block; 
+}
 
 /* footer */
 footer {
@@ -204,15 +234,25 @@ footer {
     box-shadow: 0 8px 24px rgba(43, 38, 34, 0.08);
 }
 
-.field { display: flex; flex-direction: column; gap: 8px; }
-.field.full,
-.submit-btn { grid-column: 1 / -1; }
+.field { 
+    display: flex;
+    flex-direction: column;
+    gap: 8px; 
+}
 
-.field label { font-weight: 700; }
-.field label span { color: var(--accent); }
+.field.full, .submit-btn { 
+    grid-column: 1 / -1; 
+}
 
-.field input,
-.field textarea {
+.field label { 
+    font-weight: 700; 
+}
+
+.field label span { 
+    color: var(--accent); 
+}
+
+.field input, .field textarea {
     font: inherit;
     color: inherit;
     padding: 12px 14px;
@@ -223,18 +263,16 @@ footer {
 
 .field textarea { resize: vertical; }
 
-/* 에러 문구 자리는 비어 있어도 높이 유지 */
 .error-msg {
     min-height: 1.6em;
     font-size: 14px;
     color: var(--error);
 }
 
-/* JS에서 .field에 .error를 붙이면 빨간 테두리 */
-.field.error input,
-.field.error textarea { border-color: var(--error); }
+.field.error input, .field.error textarea { 
+    border-color: var(--error); 
+}
 
-/* 성공 모달: 평소에는 숨김, JS에서 .open을 붙이면 표시 */
 .modal {
     display: none;
     position: fixed;
@@ -245,7 +283,9 @@ footer {
     background-color: rgba(0, 0, 0, 0.5);
 }
 
-.modal.open { display: flex; }
+.modal.open { 
+    display: flex; 
+}
 
 .modal-box {
     width: min(90%, 400px);
@@ -268,13 +308,17 @@ footer {
     font-weight: 700;
 }
 
-/* 반응형: 태블릿 (1023px 이하) */
+/* 반응형 태블릿 */
 @media (max-width: 1023px) {
-    /* 문의: 안내·폼 좌우 -> 위아래 */
-    .contact { grid-template-columns: 1fr; gap: 40px; }
+    .contact { 
+        grid-template-columns: 1fr;
+        gap: 40px; 
+    }
 
-    /* 메뉴 접고 햄버거 표시, .open 클래스가 붙으면 아래로 펼침 */
-    .menu { display: none; }
+    .menu { 
+        display: none; 
+    }
+
     .menu.open {
         display: flex;
         flex-direction: column;
@@ -287,36 +331,59 @@ footer {
         background-color: var(--bg);
         border-bottom: 1px solid var(--line);
     }
-    .hamburger { display: block; margin-left: auto; }
+    .hamburger { 
+        display: block;
+        margin-left: auto;
+    }
 
-    /* 카테고리 3열 -> 2열 (큰 타일·넓은 타일은 한 줄 전체) */
     .category-grid {
         grid-template-columns: 1fr 1fr;
         grid-auto-rows: auto;
     }
-    .category-grid .big { grid-row: auto; grid-column: span 2; }
-    .category-grid img { height: auto; aspect-ratio: 1 / 1; }
-    .category-grid .big img,
-    .category-grid .wide img { aspect-ratio: 2 / 1; }
+
+    .category-grid .big { 
+        grid-row: auto; 
+        grid-column: span 2;
+    }
+    
+    .category-grid img { 
+        height: auto;
+        aspect-ratio: 1 / 1; 
+    }
+    
+    .category-grid .big img, .category-grid .wide img {
+        aspect-ratio: 2 / 1; 
+    }
 }
 
-/* 반응형: 모바일 (767px 이하) */
+/* 반응형: 모바일  */
 @media (max-width: 767px) {
-    .hero { padding: 20vh 20px 0; }
+    .hero { 
+        padding: 20vh 20px 0; 
+    }
 
-    /* 슬라이더 화살표 숨김 */
-    .swiper-button-prev,
-    .swiper-button-next { display: none; }
+    .swiper-button-prev, .swiper-button-next { 
+        display: none; 
+    }
 
-    /* 브랜드 이야기 좌우 2칸 -> 위아래 1칸 */
-    .story { grid-template-columns: 1fr; }
-    .story img { height: auto; aspect-ratio: 4 / 3; }
-    .stats { gap: 24px; }
+    .story { 
+        grid-template-columns: 1fr; 
+    }
 
-    /* 문의 폼 2칸 -> 1칸 */
-    .contact-form { grid-template-columns: 1fr; padding: 24px; }
+    .story img { 
+        height: auto;
+        aspect-ratio: 4 / 3;
+    }
 
-    /* 푸터 가로 -> 세로 */
+    .stats { 
+        gap: 24px;
+    }
+
+    .contact-form { 
+        grid-template-columns: 1fr;
+        padding: 24px;
+    }
+
     footer {
         flex-direction: column;
         gap: 4px;
