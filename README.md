@@ -210,6 +210,122 @@
     과 같은 효과가 나고 css 적용 우선순위에 따라 body의 DOM-tree 밑에 있는 객체는 전부 .dark에 의해 덮어씌워진 css 색상 변수값을 사용함.
 
 
-문항2. 
-아직 작성한 코드가 없으므로 코드 작성 후 설명.
 
+
+
+문항2. 
+    section.story(section3) 설명
+    화면 너비에 따라 모양이 바뀌는 영역 하나를 골라, 해당 영역의 HTML 구조(태그·클래스명)와 미디어쿼리에서 바뀌는 CSS 속성, 화면 변화를 서술하세요
+    
+    일단 기본적으로 데스크탑을 기본으로 설정 후 미디어쿼리에서 태블릿, 모바일마다 변화를 줬음
+    ```
+    <section class="story">
+        <img src="images/story.jpg" alt="작업실에서 종이를 다루는 모습">
+        <div class="story-text">
+            <p class="eyebrow">OUR STORY</p>
+            <h2>빠르게 만들지 않고, 오래 쓰이도록</h2>
+            <p>...</p>
+            <hr>
+            <ul class="stats">
+                <li><strong>7년</strong>작업실 운영</li>
+                <li><strong>120+</strong>손으로 만든 상품</li>
+                <li><strong>4.9</strong>평균 후기 평점</li>
+            </ul>
+        </div>
+    </section>
+    ```
+    html은 이렇게 구성되어있고 
+
+    .story {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    background-color: var(--surface);
+    }
+
+    .story img {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        border-radius: 20px;
+    }
+
+    .stats {
+        display: flex;
+        gap: 40px;
+    }
+    
+    css는 이렇게 구성되어있음. 
+    데스크탑, 태블릿은 동일하고 모바일에서만 변화를 주려 했으므로 
+    section3에서의 media query는 모바일을 기준으로 css를 나눴음.
+
+    모바일로 변환되는 조건은 @media (max-width: 767px)에 따라
+    화면의 전체 가로 길이 767px 이하부터 적용됨.   
+    이후 쿼리 내부에 정의된 css가 적용됨.
+
+    .story의 css를 display: grid로 두어서 블록 단위로 나누어 구현했음. 
+    grid-template-columns: 1fr 1fr;로 두어서  
+    1:1 비율의 grid 1행 2열로 구현함. 
+    너무 붙어있으면 보기에 어색해서 gap으로 나뉜 grid간 갭을 30px정도 줬음. 
+    background-color는 body에 적용된 var(--surface)를 가져다 사용함
+    
+    section3의 기준으로는 img, div 2개의 객체가 있으므로 이걸 기준으로 반반 나눔.
+
+    .story img는 그리드를 가득 채우게끔 부모 요소의 크기를 참조하는 %단위로 100%로 두어 
+    그리드 사이즈에 딱 맞춰서 채워넣고 height는 비율에 맞춰서 변하는게 싫어서 450px 고정으로 뒀음
+    object-fit: cover를 통해 찌그러짐 없이 이미지 스케일링해서 채워넣고 맞지 않는 부분은 잘라냄.
+    border-radius: 20px를 통해 꼭짓점 부분을 둥글게 만들어서 딱딱하지 않은 느낌이 들게 함
+
+    .stats는 display: flex로 자식 객체를 한 방향으로 배치함. 
+    일일히 grid로 뚫어서 위치 고정보다 편해서 이렇게 함. 
+    각 자식별 gap: 40px로 두어서 거리를 줌. 
+    
+    이후 텍스트들은 있는 그대로 우측 div내부에 p, h2, p, hr을 사용하여 자연스러운 선 하나 그어주고(border로 하려 했으나 이게 의미적으로 더 맞다고 생각해서 hr로 구현함.)
+    각각 block 요소이니 css 없이 아래로 잘 내려감. 이후 
+    ul를 사용해 순서가 딱히 없는 비교 불가능한 디자인이 같은 요소 3개를 li로 구현 후 색상 맞춰주고 강조할 css는 strong으로 좀 굵게 만들어줬음.
+    
+    여기까지가 데스크탑, 태블릿의 css이고 
+    @media (max-width: 767px) {
+        .story {
+            grid-template-columns: 1fr;
+        }
+        .story img {
+            height: 280px;
+        }
+        .stats {
+            gap: 24px;
+        }
+    }
+    를 적용시켜서 
+    
+    @media(max-width: 767px) 조건이 참인 경우 이 css를 적용시킴.
+    grid-template-columns: 1fr을 적용시켜 1열 가로 100% 채워넣기를 적용함.
+    1fr 1fr이어서 2열이었던 데스크탑, 태블릿과 다른 점임.
+    그럼 그리드가 1열 n행으로 구현됨. section3의 grid로 만드는 자식객체는 2개가 노출되어있으므로 1열 2행이 되겠음.
+    
+    .story img는 story section 내부 이미지를 고정값으로 주어서 모바일에 맞는 높이인 280px로 축소시켜줌(width는 100%였으니 좌우 반응형으로 화면을 채움.)
+    
+    .stats는 gap: 24px;은 모바일 특성을 생각해서 데스크탑, 태블릿의 40px보다 작은 값인 24px로 줄여서 flex 자식 객체간의 간격을 좁힘.
+
+    정리하면 데스크탑, 태블릿의 범위는 768이상이고 모바일은 767이하임. 
+    
+    데스크탑, 태블릿의 경우 2열 1행의 구성으로 좌측에 이미지, 우측에 설명임. 
+    
+    모바일은 1열 2행의 구성으로 상단에 이미지, 하단에 설명임 
+
+    .story-text {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+    .story hr {
+        margin: 24px 0;
+        border: 0;
+        border-top: 1px solid var(--line);
+    }
+    .stats strong {
+        display: block;
+        font-size: 1.5em;
+        color: var(--accent);
+    }
+    는 mediaquery와 별도로 공통적으로 적용되고 변화에 기여하지 않기 때문에 작성하지 않았음.  
