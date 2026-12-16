@@ -1,7 +1,9 @@
+const body = document.querySelector('body');
 const themeBtn = document.querySelector('.theme-btn');
 
 themeBtn.addEventListener('click', () => {
-    const isDark = document.documentElement.classList.toggle('dark');
+    let isDark = body.classList.toggle('dark');
+    
     themeBtn.innerText = isDark ? '☀' : '☾';
 });
 
