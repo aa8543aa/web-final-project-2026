@@ -144,18 +144,70 @@
 다크모드 버튼을 눌렀을 때의 흐름. 
 
 버튼에 eventlistener가 등록되어 콜백함수 호출하게 될 것임. 
-1. 버튼 클릭이벤트 발생 
-2. 개체 이벤트에 등록된 콜백함수 호출
-3. css에서 생성된 dark class 붙여주기.
-    btn.classList.toggle('dark');
-    white를 기본값으로 가지고 있고 toggle의 return value로 상태 판단 가능하니 
-    조건문으로 boolean으로 받아서 버튼 contentText 수정 가능
-    그러므로 add로 안 하고 toggle로 처리하려 함.
 
-4. class 붙으면 이전 값이 적용된 후 새로 붙은 내용을 붙여서 
-    white -> dark순으로 붙게 됨. 
+(이벤트)
+1. 홈, 문의하기 공통으로 사용하므로 common.js에 작성했음. html에서 button을 class='theme-btn'으로 클래스 올려놓고
+    css에서 dark class 기존 css 변수값을 덮어씌울 css변수 값 작성(.dark는 아무곳에도 붙어있지 않아서 기본적으로 적용은 안 됨). 
+    이후 body와 class theme-btn은 교안에 나온 방식대로 querySelector()를 통해서 가져옴. 
+    이렇게 가져온 객체에 addEventListener(event, callbackF)로 버튼에 대한 'click'이벤트와 콜백 함수 등록.
 
-5. 실제 작성한 코드는 아직 없으니 코드 작성 후 붙이겠음. 
+    themeBtn.addEventListener('click', () => {
+        let isDark = body.classList.toggle('dark');
+        themeBtn.innerText = isDark ? '☀' : '☾';
+    });
+    classList로 찾으므로 . 없이 dark만으로도 찾을 수 있음. 이미 class만을 찾기 때문에. 
+
+
+(함수)
+2. theme-btn class를 가진 button 객체에 'click' 이벤트 발생 시 등록된 콜백함수 호출
+    함수 내용은 
+        let isDark = body.classList.toggle('dark');
+        themeBtn.innerText = isDark ? '☀' : '☾';
+    으로
+    버튼을 누를 때마다 toggle로 dark가 붙어있다면 제거하고 아니라면 붙이는 방식으로 구현.
+    toggle의 반환값인 boolean을 이용해서 붙었는지 제거되었는지 확인 후 삼항 연산자 써서 그에 맞는 아이콘 넣어줌.
+    (삼항은 교안에서 안 다뤘지만 javascript를 떠나서 존재하고 다 알거라고 생각해서 그냥 유지시킴.)
+
+    
+(클래스 변화)
+3. 이렇게 body.dark가 붙여져서 적용이 된다면 
+    body {
+        background-color: var(--bg);
+        color: var(--text);
+        line-height: 1.6;
+    }
+    처럼
+
+    :root {
+    --bg: #FAF7F2;
+    --surface: #FFFFFF;
+    --text: #2B2622;
+    --muted: #7A7068;
+    --accent: #B84A30;
+    --on-accent: #FFFFFF;
+    --accent-soft: #F2D7CE;
+    --line: #E8E1D7;
+    --error: #C0392B;
+    }의 기존 정의된 값을 변수명으로 가져다 쓰는데 
+
+    값을 사용하기 전에 .dark로 
+    .dark {
+    --bg: #1C1917;
+    --surface: #26221F;
+    --text: #F3EEE8;
+    --muted: #A89F96;
+    --accent: #E07A5F;
+    --on-accent: #1C1917;
+    --accent-soft: #3A2A25;
+    --line: #3A3430;
+    --error: #F08A7E;
+    }
+    기존 변수 값을 그대로 덮어씌워서 최종적으로 적용되는 값은 .dark에 있는 변수값임. 
+    
+    결과적으로 기본 색상에서 다크모드 버튼을 누르면 
+
+    body.dark{}
+    과 같은 효과가 나고 css 적용 우선순위에 따라 body의 DOM-tree 밑에 있는 객체는 전부 .dark에 의해 덮어씌워진 css 색상 변수값을 사용함.
 
 
 문항2. 
