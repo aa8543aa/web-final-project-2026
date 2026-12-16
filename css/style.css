@@ -197,6 +197,12 @@ footer {
     border-top: 1px solid var(--line);
 }
 
+
+
+
+
+
+
 /* 문의하기 페이지 */
 .page-title {
     text-align: center;
@@ -269,7 +275,7 @@ footer {
     color: var(--error);
 }
 
-.field.error input, .field.error textarea { 
+.field input.error, .field textarea.error{ 
     border-color: var(--error); 
 }
 

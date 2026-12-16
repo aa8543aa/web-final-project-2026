@@ -41,23 +41,23 @@
                 </dl>
             </div>
 
-            <form class="contact-form" novalidate>
+            <form class="contact-form">
                 <div class="field">
                     <label for="name">이름 <span>*</span></label>
-                    <input type="text" id="name" name="name" placeholder="홍길동">
-                    <p class="error-msg"></p>
+                    <input id="name" class="name" type="text" name="name" placeholder="홍길동">
+                    <p class="error-msg name-error"></p>
                 </div>
                 <div class="field">
                     <label for="email">이메일 <span>*</span></label>
-                    <input type="email" id="email" name="email" placeholder="hello@example.com">
-                    <p class="error-msg"></p>
+                    <input id="email" class="email" type="email" name="email" placeholder="hello@example.com">
+                    <p class="error-msg email-error"></p>
                 </div>
                 <div class="field full">
                     <label for="message">문의 내용 <span>*</span></label>
-                    <textarea id="message" name="message" rows="6" placeholder="수량, 원하는 날짜 등을 적어 주세요. (10자 이상)"></textarea>
-                    <p class="error-msg"></p>
+                    <textarea id="message" class="message" name="message" rows="6" placeholder="수량, 원하는 날짜 등을 적어 주세요. (10자 이상)"></textarea>
+                    <p class="error-msg message-error"></p>
                 </div>
-                <button type="submit" class="submit-btn">문의 보내기</button>
+                <button type="button" class="submit-btn">문의 보내기</button>
             </form>
         </section>
     </main>
@@ -65,7 +65,7 @@
     <!-- 성공 모달 -->
     <div class="modal" role="dialog">
         <div class="modal-box">
-            <h2 id="modal-title">문의가 접수되었어요</h2>
+            <h2 class="modal-title">문의가 접수되었어요</h2>
             <p>1~2 영업일 안에 메일로 답장드릴게요.</p>
             <button type="button" class="submit-btn modal-close">확인</button>
         </div>
